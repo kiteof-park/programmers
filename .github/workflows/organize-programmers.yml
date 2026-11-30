@@ -1,0 +1,61 @@
+name: Organize Programmers (JAVA / SQL)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # Actions 탭에서 수동 실행도 가능
+
+permissions:
+  contents: write
+
+concurrency:
+  group: organize-programmers
+  cancel-in-progress: false
+
+jobs:
+  organize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 프로그래머스 → 프로그래머스-JAVA / 프로그래머스-SQL 이동
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+
+          SRC="프로그래머스"
+          [ -d "$SRC" ] || { echo "옮길 문제 없음"; exit 0; }
+
+          # 프로그래머스/{레벨}/{문제번호. 문제이름}/
+          for dir in "$SRC"/*/*/; do
+            dir="${dir%/}"
+            level="$(basename "$(dirname "$dir")")"
+            name="$(basename "$dir")"
+
+            sql_files=( "$dir"/*.sql )
+            if (( ${#sql_files[@]} > 0 )); then
+              dest="프로그래머스-SQL/$level/$name"
+            else
+              dest="프로그래머스-JAVA/$level/$name"
+            fi
+
+            mkdir -p "$(dirname "$dest")"
+            rm -rf "$dest"   # 같은 문제를 다시 풀었으면 최신 풀이로 교체
+            mv "$dir" "$dest"
+            echo "moved: $dir -> $dest"
+          done
+
+      - name: 변경사항 커밋 & 푸시
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+            exit 0
+          fi
+          git commit -m "chore: 프로그래머스 JAVA/SQL 폴더 정리"
+          git pull --rebase origin main
+          git push origin HEAD:main
