@@ -54,7 +54,7 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 </pre>
 
 <p align="left">
-● <code>problem.java</code> : 문제풀이 소스코드 <br>
+● <code>problem.java</code> or <code>problem.sql</code>  : 문제풀이 소스코드 <br>
 ● <code>README.md</code> : 문제 설명, 성능 요약, 채점 결과<br>
 ● <code>REVIEW.md</code> : 야르한 문제풀이 아카이빙, 문제풀이 해설 
 </p>
