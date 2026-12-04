@@ -14,7 +14,7 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 <br>
 
 <!-- BADGES:START -->
-![Problems](https://img.shields.io/badge/Solved-34_Problems-BDE0FE?style=flat-square&logoColor=white)
+![Problems](https://img.shields.io/badge/Solved-35_Problems-BDE0FE?style=flat-square&logoColor=white)
 ![Levels](https://img.shields.io/badge/Lv.-0~1-CDB4DB?style=flat-square&logoColor=white)
 <!-- BADGES:END -->
 
@@ -76,6 +76,15 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 </tbody>
 </table>
 <p align="center"><b>Total: 34 Problems</b></p>
+<br>
+<h3 align="center">SQL</h3>
+<table align="center">
+<thead><tr><th align="center" width="160">Level</th><th align="center" width="160">Problems</th></tr></thead>
+<tbody>
+<tr><td align="center">🧡 <a href="%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-SQL/1"><b>Lv. 1</b></a></td><td align="center">1</td></tr>
+</tbody>
+</table>
+<p align="center"><b>Total: 1 Problems</b></p>
 <br>
 <p align="center"><a href="REVIEW_INDEX.md">📝 리뷰가 있는 문제 모아보기</a></p>
 <!-- PROGRESS:END -->
