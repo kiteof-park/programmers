@@ -106,7 +106,7 @@ def render_progress(data) -> str:
             f'<p align="center"><b>Total: {lang_total} Problems</b></p>',
             "<br>",
         ]
-    out.append('<p align="center"><a href="REVIEW_INDEX.md">📝 리뷰가 있는 문제 모아보기</a></p>')
+    out.append('<p align="center"><a href="REVIEW_INDEX.md"> 🍀 리뷰가 있는 문제 모아보기</a></p>')
     return "\n".join(out)
 
 
