@@ -1,6 +1,8 @@
 name: Organize Programmers (JAVA / SQL)
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 15 * * *" # 매일 UTC 15:00 = 한국시간 00:00
   workflow_dispatch: # Actions 탭에서 수동 실행도 가능
@@ -17,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: 프로그래머스 → 프로그래머스-JAVA / 프로그래머스-SQL 이동
         shell: bash

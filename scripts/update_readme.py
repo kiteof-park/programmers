@@ -24,7 +24,6 @@ LANGS = [  # (표시 이름, 폴더 이름)
 ]
 HEARTS = {"0": "🩷", "1": "🧡", "2": "💛", "3": "💚", "4": "🩵", "5": "💜"}
 LESSON_URL = "https://school.programmers.co.kr/learn/courses/30/lessons/{}"
-REVIEW_NAMES = {"review.md", "reivew.md"}  # 기존 오타 파일명도 포함
 
 
 def link(path: Path) -> str:
@@ -57,12 +56,13 @@ def collect():
                 m = re.match(r"(\d+)\.(.*)", p.name)
                 if not (p.is_dir() and m):
                     continue
-                review = next(
-                    (f for f in p.iterdir() if f.is_file() and f.name.lower() in REVIEW_NAMES),
-                    None,
+                reviews = sorted(
+                    (f for f in p.iterdir()
+                     if f.is_file() and f.suffix.lower() == ".md" and f.name.lower() != "readme.md"),
+                    key=lambda f: (f.name.casefold(), f.name),
                 )
                 problems.append(
-                    {"id": int(m.group(1)), "title": clean(m.group(2)), "path": p, "review": review}
+                    {"id": int(m.group(1)), "title": clean(m.group(2)), "path": p, "reviews": reviews}
                 )
             problems.sort(key=lambda x: x["id"])
             if problems:
@@ -112,31 +112,39 @@ def render_progress(data) -> str:
 
 def render_review_index(data) -> str:
     rows = [
-        (label.split()[-1], lv, p)
+        (label.split()[-1], lv, p, review)
         for label, _, levels in data
         for lv, ps in levels.items()
         for p in ps
-        if p["review"]
+        for review in p["reviews"]
     ]
     out = [
         "# 문제 풀이 리뷰 인덱스",
         "",
-        "리뷰 파일이 있는 문제만 모은 목록입니다. 문제 이름을 누르면 리뷰로 이동합니다.",
+        "문제 폴더의 README.md를 제외한 모든 Markdown 파일을 모은 목록입니다. 리뷰 이름을 누르면 해당 파일로 이동합니다.",
         "",
         f"총 **{len(rows)}개**의 리뷰가 있습니다.",
         "",
-        "| 언어 | 레벨 | 문제 번호 | 리뷰 |",
-        "| --- | --- | --- | --- |",
+        "| 언어 | 레벨 | 문제 번호 | 문제 이름 | 리뷰 |",
+        "| --- | --- | --- | --- | --- |",
     ]
-    for lang, lv, p in rows:
-        title = p["title"].replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
-        out.append(f"| {lang} | {lv} | {p['id']} | [{title}]({link(p['review'])}) |")
+    for lang, lv, p, review in rows:
+        title = escape_cell(p["title"])
+        review_title = escape_cell(review.stem)
+        out.append(f"| {lang} | {lv} | {p['id']} | {title} | [{review_title}]({link(review)}) |")
     out += [
         "",
         "> 이 파일은 GitHub Actions가 자동으로 생성합니다. 직접 수정하지 마세요.",
         "",
     ]
     return "\n".join(out)
+
+
+def escape_cell(text: str) -> str:
+    text = html.escape(text, quote=False)
+    for char in ("\\", "|", "[", "]", "*", "_", "`", "~"):
+        text = text.replace(char, "\\" + char)
+    return text.replace("\r", "&#13;").replace("\n", "&#10;")
 
 
 def replace_block(text: str, name: str, body: str) -> str:
