@@ -86,5 +86,5 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 </table>
 <p align="center"><b>Total: 20 Problems</b></p>
 <br>
-<p align="center"><a href="REVIEW_INDEX.md">📝 리뷰가 있는 문제 모아보기</a></p>
+<p align="center"><a href="REVIEW_INDEX.md"> 🍀 리뷰가 있는 문제 모아보기</a></p>
 <!-- PROGRESS:END -->
