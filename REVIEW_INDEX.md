@@ -2,7 +2,7 @@
 
 문제 폴더의 README.md를 제외한 모든 Markdown 파일을 모은 목록입니다. 리뷰 이름을 누르면 해당 파일로 이동합니다.
 
-총 **17개**의 리뷰가 있습니다.
+총 **18개**의 리뷰가 있습니다.
 
 | 언어 | 레벨 | 문제 번호 | 문제 이름 | 리뷰 |
 | --- | --- | --- | --- | --- |
@@ -23,5 +23,6 @@
 | SQL | 1 | 59037 | 어린 동물 찾기 | [REVIEW](%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-SQL/1/59037.%E2%80%85%EC%96%B4%EB%A6%B0%E2%80%85%EB%8F%99%EB%AC%BC%E2%80%85%EC%B0%BE%EA%B8%B0/REVIEW.md) |
 | SQL | 1 | 131114 | 경기도에 위치한 식품창고 목록 출력하기 | [REVIEW](%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-SQL/1/131114.%E2%80%85%EA%B2%BD%EA%B8%B0%EB%8F%84%EC%97%90%E2%80%85%EC%9C%84%EC%B9%98%ED%95%9C%E2%80%85%EC%8B%9D%ED%92%88%EC%B0%BD%EA%B3%A0%E2%80%85%EB%AA%A9%EB%A1%9D%E2%80%85%EC%B6%9C%EB%A0%A5%ED%95%98%EA%B8%B0/REVIEW.md) |
 | SQL | 1 | 131528 | 나이 정보가 없는 회원 수 구하기 | [REVIEW](%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-SQL/1/131528.%E2%80%85%EB%82%98%EC%9D%B4%E2%80%85%EC%A0%95%EB%B3%B4%EA%B0%80%E2%80%85%EC%97%86%EB%8A%94%E2%80%85%ED%9A%8C%EC%9B%90%E2%80%85%EC%88%98%E2%80%85%EA%B5%AC%ED%95%98%EA%B8%B0/REVIEW.md) |
+| SQL | 1 | 157343 | 특정 옵션이 포함된 자동차 리스트 구하기 | [REVIEW](%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4-SQL/1/157343.%E2%80%85%ED%8A%B9%EC%A0%95%E2%80%85%EC%98%B5%EC%85%98%EC%9D%B4%E2%80%85%ED%8F%AC%ED%95%A8%EB%90%9C%E2%80%85%EC%9E%90%EB%8F%99%EC%B0%A8%E2%80%85%EB%A6%AC%EC%8A%A4%ED%8A%B8%E2%80%85%EA%B5%AC%ED%95%98%EA%B8%B0/REVIEW.md) |
 
 > 이 파일은 GitHub Actions가 자동으로 생성합니다. 직접 수정하지 마세요.
