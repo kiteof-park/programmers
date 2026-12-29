@@ -32,7 +32,7 @@ This is an auto push repository for Baekjoon Online Judge created with [Baekjoon
 <p align="left">
 ● 레벨을 클릭하면 해당 레벨 풀이 폴더로 이동합니다.<br>
 ● 리뷰가 있는 문제는 <a href="REVIEW_INDEX.md">리뷰 모아보기</a>에서 확인할 수 있습니다.<br>
-● main 브랜치에 push하면 GitHub Actions가 폴더 정리와 진행 현황, 리뷰 목록을 자동으로 갱신합니다.
+● 매일 한국시간 자정에 GitHub Actions가 폴더 정리와 진행 현황, 리뷰 목록을 자동으로 갱신합니다. 필요하면 Actions 탭에서 수동 실행할 수 있습니다.
 </p>
 
 <pre>
